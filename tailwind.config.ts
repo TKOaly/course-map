@@ -1,4 +1,6 @@
+import containerQueries from '@tailwindcss/container-queries'
 import type { Config } from 'tailwindcss'
+import tailwindcssAnimate from 'tailwindcss-animate'
 import { CourseGroup } from './data/enums'
 
 const config = {
@@ -103,10 +105,7 @@ const config = {
         `bg-course-${courseGroup}`,
         `ring-course-${courseGroup}`,
     ]),
-    plugins: [
-        require('tailwindcss-animate'),
-        require('@tailwindcss/container-queries'),
-    ],
+    plugins: [tailwindcssAnimate, containerQueries],
 } satisfies Config
 
 export default config

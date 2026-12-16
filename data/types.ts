@@ -10,8 +10,9 @@ import {
 import { type Id } from './ids'
 
 // Holds all included degree structures
-export type Degrees = {
-    [key in DegreeCode]: {
+export type Degrees = Record<
+    DegreeCode,
+    {
         // Full name of the degree
         name: string
         shortName: string
@@ -19,7 +20,7 @@ export type Degrees = {
         // Used to define which courses should be included in the degree and whether they are compulsory or optional
         structures: DegreeStructures
     }
-}
+>
 
 export type DegreeStructures = Record<string, DegreeStructure>
 
@@ -47,41 +48,44 @@ export type DegreeStructure = {
 }
 
 // Lists when courses are held
-export type Curriculum = {
-    [key in Id]?: ({
-        method: Method
-        sisuLink?: string
-    } & (
-        | {
-              period: Period // Normal courses held according to the periods
-              yearRound?: never
-              start?: never
-              end?: never
-              on?: never
-          }
-        | {
-              yearRound: true // Year-round courses
-              period?: never
-              start?: never
-              end?: never
-              on?: never
-          }
-        | {
-              start: Date // Courses with a longer or a custom time span
-              end: Date
-              period?: never
-              yearRound?: never
-              on?: never
-          }
-        | {
-              on: Date // Exams that are held on a specific date
-              period?: never
-              yearRound?: never
-              start?: never
-              end?: never
-          }
-    ))[]
-}
+export type Curriculum = Partial<
+    Record<
+        Id,
+        ({
+            method: Method
+            sisuLink?: string
+        } & (
+            | {
+                  period: Period // Normal courses held according to the periods
+                  yearRound?: never
+                  start?: never
+                  end?: never
+                  on?: never
+              }
+            | {
+                  yearRound: true // Year-round courses
+                  period?: never
+                  start?: never
+                  end?: never
+                  on?: never
+              }
+            | {
+                  start: Date // Courses with a longer or a custom time span
+                  end: Date
+                  period?: never
+                  yearRound?: never
+                  on?: never
+              }
+            | {
+                  on: Date // Exams that are held on a specific date
+                  period?: never
+                  yearRound?: never
+                  start?: never
+                  end?: never
+              }
+        ))[]
+    >
+>
 
 // Maps course codes to course information
 export type Courses = {
@@ -100,9 +104,7 @@ export type Course<code = keyof typeof Id, id = never> = {
     sisuLink?: `https://sisu.helsinki.fi/student/courseunit/${'otm' | 'hy-CU'}${string}`
     nicknames?: string[]
     equivalents?: Id[]
-    prerequisites?: { [key in Exclude<Id, id>]?: Prerequisite } // Ensures course is not its own prerequisite
+    prerequisites?: Partial<Record<Exclude<Id, id>, Prerequisite>> // Ensures course is not its own prerequisite
 }
 
-export type Descriptions = {
-    [code in Id]: string
-}
+export type Descriptions = Record<Id, string>

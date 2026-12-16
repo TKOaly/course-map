@@ -1,0 +1,35 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["config:recommended"],
+    "timezone": "Europe/Helsinki",
+    "dependencyDashboard": true,
+    "prConcurrentLimit": 5,
+    "prHourlyLimit": 2,
+    "lockFileMaintenance": { "enabled": true },
+    "packageRules": [
+        { "matchDatasources": ["npm"], "minimumReleaseAge": "3 days" },
+        {
+            "matchManagers": ["npm"],
+            "matchDepTypes": ["devDependencies"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "Development dependencies"
+        },
+        {
+            "matchManagers": ["npm"],
+            "matchDepTypes": ["dependencies"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "groupName": "Production dependencies"
+        },
+        {
+            "matchManagers": ["github-actions"],
+            "matchUpdateTypes": ["minor", "patch", "digest"],
+            "groupName": "GitHub Actions"
+        },
+        {
+            "matchManagers": ["nvm", "dockerfile", "github-actions"],
+            "matchDepNames": ["node"],
+            "groupName": "Node.js"
+        },
+        { "matchUpdateTypes": ["major"], "automerge": false }
+    ]
+}

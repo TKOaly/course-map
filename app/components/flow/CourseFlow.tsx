@@ -184,6 +184,8 @@ export const CourseFlow = ({
             zoomOnPinch
             fitView
             attributionPosition={isMobile ? 'top-right' : 'bottom-left'}
+            // Nodes and edges are themed by the app; keep the flow's own (v12 default) light styles
+            forceColorMode="light"
             translateExtent={translateExtent}
         >
             <Background color="#777" />

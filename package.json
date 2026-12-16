@@ -30,7 +30,7 @@
         "next-themes": "^0.4.6",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "react-resizable-panels": "^2.1.9",
+        "react-resizable-panels": "^4.27.4",
         "remeda": "^2.62.4",
         "tailwind-merge": "^2.6.2",
         "tailwindcss-animate": "^1.0.7"

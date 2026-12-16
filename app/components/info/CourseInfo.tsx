@@ -72,8 +72,8 @@ export const CourseInfo = () => {
 
             <ResizablePanel
                 id="2"
-                defaultSize={isMobile ? 50 : 30}
-                minSize={20}
+                defaultSize={isMobile ? '50%' : '30%'}
+                minSize="20%"
                 className="-mt-3 flex p-3 @container md:-ml-1 md:mt-0 md:pb-3 md:pl-1"
             >
                 <div

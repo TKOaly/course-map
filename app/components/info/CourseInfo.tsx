@@ -14,11 +14,7 @@ import { Button } from '../ui/button'
 import { ResizableHandle, ResizablePanel } from '../ui/resizable'
 import { Separator } from '../ui/separator'
 
-const languages: {
-    [key in Language]: {
-        [key in Locale]: string
-    }
-} = {
+const languages: Record<Language, Record<Locale, string>> = {
     [Language.FI]: {
         [Locale.FI]: 'Suomi',
         [Locale.EN]: 'Finnish',
@@ -49,7 +45,7 @@ const languages: {
     },
 }
 
-const studiesPaths: { [key in Locale]: string } = {
+const studiesPaths: Record<Locale, string> = {
     [Locale.FI]: 'https://studies.helsinki.fi/kurssit/opintojakso/',
     [Locale.EN]: 'https://studies.helsinki.fi/courses/course-unit/',
 }

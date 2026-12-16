@@ -38,7 +38,7 @@ export function LanguageToggle({ className }: OwnProps) {
         }).catch(console.error)
     }
 
-    const options: { [key in Locale]: string } = { fi: 'Suomi', en: 'English' }
+    const options: Record<Locale, string> = { fi: 'Suomi', en: 'English' }
 
     return (
         <DropdownMenu>

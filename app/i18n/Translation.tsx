@@ -1,6 +1,5 @@
 'use client'
 
-import { pathOr, stringToPath } from 'remeda'
 import { useTranslate } from './hooks'
 import { type TranslationPaths } from './translations'
 
@@ -13,7 +12,13 @@ export const Translation = ({ path }: OwnProps) => {
 
     if (!path) return null
 
-    const result = pathOr(t, stringToPath(path as string), '')
+    // TranslationPaths are dot-separated keys of the translations object
+    const result = path
+        .split('.')
+        .reduce<unknown>(
+            (obj, key) => (obj as Record<string, unknown> | undefined)?.[key],
+            t
+        )
 
-    return typeof result === 'string' && result !== '' ? (result ?? null) : null
+    return typeof result === 'string' && result !== '' ? result : null
 }

@@ -1,8 +1,6 @@
-import { FlatCompat } from '@eslint/eslintrc'
+import nextVitals from 'eslint-config-next/core-web-vitals'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import tseslint from 'typescript-eslint'
-
-const compat = new FlatCompat({ baseDirectory: import.meta.dirname })
 
 export default defineConfig([
     globalIgnores([
@@ -11,7 +9,7 @@ export default defineConfig([
         'playwright-report/',
         'test-results/',
     ]),
-    ...compat.extends('next/core-web-vitals'),
+    nextVitals,
     tseslint.configs.recommendedTypeChecked,
     tseslint.configs.stylisticTypeChecked,
     {

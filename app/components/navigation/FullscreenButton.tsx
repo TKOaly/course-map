@@ -99,9 +99,9 @@ export function FullscreenButton({ className }: OwnProps) {
             onClick={toggleFullScreen}
         >
             {isFullscreen ? (
-                <Shrink className="h-[1.2rem] w-[1.2rem] rotate-180 scale-100" />
+                <Shrink className="h-[1.2rem] w-[1.2rem] scale-100 rotate-180" />
             ) : (
-                <Expand className="h-[1.2rem] w-[1.2rem] rotate-180 scale-100" />
+                <Expand className="h-[1.2rem] w-[1.2rem] scale-100 rotate-180" />
             )}
         </Button>
     ) : null

@@ -18,7 +18,6 @@
         "@radix-ui/react-select": "^2.5.0",
         "@radix-ui/react-separator": "^1.2.3",
         "@radix-ui/react-slot": "^1.5.3",
-        "@tailwindcss/container-queries": "^0.1.1",
         "@xyflow/react": "^13.1.0",
         "accept-language": "^3.0.20",
         "class-variance-authority": "^0.7.1",
@@ -32,11 +31,12 @@
         "react-dom": "^19.3.1",
         "react-resizable-panels": "^4.27.4",
         "remeda": "^2.62.4",
-        "tailwind-merge": "^2.6.2",
+        "tailwind-merge": "^3.7.3",
         "tailwindcss-animate": "^1.0.7"
     },
     "devDependencies": {
         "@playwright/test": "^1.66.0",
+        "@tailwindcss/postcss": "^4.3.5",
         "@types/node": "^26.6.12",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
@@ -47,8 +47,8 @@
         "jsdom": "^31.3.0",
         "postcss": "^8.5.35",
         "prettier": "^3.10.3",
-        "prettier-plugin-tailwindcss": "^0.6.14",
-        "tailwindcss": "^3.4.19",
+        "prettier-plugin-tailwindcss": "^0.8.1",
+        "tailwindcss": "^4.3.5",
         "typescript": "^6.0.3",
         "typescript-eslint": "^8.76.0",
         "web-worker": "^1.5.0"

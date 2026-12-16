@@ -29,7 +29,7 @@ export const CourseSearch = () => {
         <div className={`relative flex w-full flex-row`}>
             <Search
                 size={20}
-                className="absolute left-3 top-1/2 z-20 -translate-y-1/2"
+                className="absolute top-1/2 left-3 z-20 -translate-y-1/2"
             />
             <Input
                 onChange={async (e) => setSearch(e.target.value)}

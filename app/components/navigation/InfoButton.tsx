@@ -25,7 +25,7 @@ export const InfoButton = ({ className }: OwnProps) => (
                     className
                 )}
             >
-                <Info className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100" />
+                <Info className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0" />
             </Button>
         </SheetTrigger>
         <AppInfo />

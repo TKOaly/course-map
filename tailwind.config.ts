@@ -1,10 +1,9 @@
-import containerQueries from '@tailwindcss/container-queries'
 import type { Config } from 'tailwindcss'
 import tailwindcssAnimate from 'tailwindcss-animate'
 import { CourseGroup } from './data/enums'
 
 const config = {
-    darkMode: ['class'],
+    darkMode: 'class',
     content: [
         './pages/**/*.{ts,tsx}',
         './components/**/*.{ts,tsx}',
@@ -101,11 +100,7 @@ const config = {
             },
         },
     },
-    safelist: Object.entries(CourseGroup).flatMap(([_key, courseGroup]) => [
-        `bg-course-${courseGroup}`,
-        `ring-course-${courseGroup}`,
-    ]),
-    plugins: [tailwindcssAnimate, containerQueries],
+    plugins: [tailwindcssAnimate],
 } satisfies Config
 
 export default config

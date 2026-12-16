@@ -1,10 +1,15 @@
-// /hooks/tailwind.ts
-
 import { create } from '@kodingdotninja/use-tailwind-breakpoint'
-import resolveConfig from 'tailwindcss/resolveConfig'
 
-import tailwindConfig from '../tailwind.config'
+/**
+ * Tailwind's default breakpoints (`--breakpoint-*` in tailwindcss/theme.css).
+ * Tailwind CSS v4 no longer exposes resolveConfig() to read them at runtime.
+ */
+const screens = {
+    sm: '40rem',
+    md: '48rem',
+    lg: '64rem',
+    xl: '80rem',
+    '2xl': '96rem',
+}
 
-const config = resolveConfig(tailwindConfig)
-
-export const { useBreakpoint } = create(config.theme.screens)
+export const { useBreakpoint } = create(screens)

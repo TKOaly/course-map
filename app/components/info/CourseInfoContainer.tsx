@@ -17,7 +17,7 @@ export const CourseInfoContainer = ({
     return (
         <ResizablePanelGroup
             orientation={isMobile ? 'vertical' : 'horizontal'}
-            className="flex-grow"
+            className="grow"
         >
             <ResizablePanel
                 id="1"

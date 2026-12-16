@@ -11,7 +11,7 @@ export const CourseNode = ({ data: course }: NodeProps<CourseNodeType>) => {
             <Handle
                 type="target"
                 position={Position.Left}
-                className="!border-0 !bg-transparent"
+                className="border-0! bg-transparent!"
             />
             <div
                 className={`${course.disabled ? 'bg-zinc-300 dark:bg-zinc-800' : 'bg-course-' + (course.group ?? CourseGroup.PLACEHOLDER)} ${course.disabled ? 'ring-zinc-300 dark:ring-zinc-800' : 'ring-course-' + (course.group ?? CourseGroup.PLACEHOLDER)} rounded border-0 ring-2 hover:ring-4`}
@@ -32,7 +32,7 @@ export const CourseNode = ({ data: course }: NodeProps<CourseNodeType>) => {
                             {course.code}
                         </label>
                         <h2
-                            className={`w-48 break-words text-sm ${course.disabled && 'text-muted-foreground dark:text-muted-foreground'}`}
+                            className={`w-48 text-sm wrap-break-word ${course.disabled && 'text-muted-foreground dark:text-muted-foreground'}`}
                         >
                             {course.id /* course name */}
                         </h2>
@@ -42,7 +42,7 @@ export const CourseNode = ({ data: course }: NodeProps<CourseNodeType>) => {
             <Handle
                 type="source"
                 position={Position.Right}
-                className="!border-0 !bg-transparent"
+                className="border-0! bg-transparent!"
             />
         </>
     )

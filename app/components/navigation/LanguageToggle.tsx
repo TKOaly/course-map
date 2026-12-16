@@ -38,7 +38,7 @@ export function LanguageToggle({ className }: OwnProps) {
         }).catch(console.error)
     }
 
-    const options: { [key in Locale]: string } = { fi: 'Suomi', en: 'English' }
+    const options: Record<Locale, string> = { fi: 'Suomi', en: 'English' }
 
     return (
         <DropdownMenu>
@@ -49,7 +49,7 @@ export function LanguageToggle({ className }: OwnProps) {
                     size="icon"
                     className={cn(className)}
                 >
-                    <Globe className="absolute h-[1.2rem] w-[1.2rem] rotate-0 scale-100" />
+                    <Globe className="absolute h-[1.2rem] w-[1.2rem] scale-100 rotate-0" />
                     <span className="sr-only">Choose language</span>
                 </Button>
             </DropdownMenuTrigger>

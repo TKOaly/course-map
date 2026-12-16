@@ -7,9 +7,7 @@ export type TranslationsObject = typeof fi
 
 export type TranslationPaths = NestedPaths<TranslationsObject>
 
-export const translations: {
-    [locale in Locale]: TranslationsObject
-} = {
+export const translations: Record<Locale, TranslationsObject> = {
     fi,
     en,
 }

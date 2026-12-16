@@ -14,11 +14,7 @@ import { Button } from '../ui/button'
 import { ResizableHandle, ResizablePanel } from '../ui/resizable'
 import { Separator } from '../ui/separator'
 
-const languages: {
-    [key in Language]: {
-        [key in Locale]: string
-    }
-} = {
+const languages: Record<Language, Record<Locale, string>> = {
     [Language.FI]: {
         [Locale.FI]: 'Suomi',
         [Locale.EN]: 'Finnish',
@@ -49,7 +45,7 @@ const languages: {
     },
 }
 
-const studiesPaths: { [key in Locale]: string } = {
+const studiesPaths: Record<Locale, string> = {
     [Locale.FI]: 'https://studies.helsinki.fi/kurssit/opintojakso/',
     [Locale.EN]: 'https://studies.helsinki.fi/courses/course-unit/',
 }
@@ -72,30 +68,30 @@ export const CourseInfo = () => {
 
     return (
         <>
-            <ResizableHandle className="z-10 -mb-14 -ml-12 flex min-h-14 min-w-1 bg-transparent md:-ml-1 md:mb-0" />
+            <ResizableHandle className="z-10 -mb-14 -ml-12 flex min-h-14 min-w-1 bg-transparent md:mb-0 md:-ml-1" />
 
             <ResizablePanel
                 id="2"
-                defaultSize={isMobile ? 50 : 30}
-                minSize={20}
-                className="-mt-3 flex p-3 @container md:-ml-1 md:mt-0 md:pb-3 md:pl-1"
+                defaultSize={isMobile ? '50%' : '30%'}
+                minSize="20%"
+                className="@container -mt-3 flex p-3 md:mt-0 md:-ml-1 md:pb-3 md:pl-1"
             >
                 <div
                     className={`relative w-full rounded border-0 bg-course-${course.group ?? CourseGroup.PLACEHOLDER} ring-2 ring-course-${course.group ?? CourseGroup.PLACEHOLDER}`}
                 >
                     {isMobile && (
-                        <div className="absolute left-1/2 top-2 h-1 w-32 -translate-x-1/2 rounded bg-zinc-800/15"></div>
+                        <div className="absolute top-2 left-1/2 h-1 w-32 -translate-x-1/2 rounded bg-zinc-800/15"></div>
                     )}
                     <Button
                         variant="outline"
                         aria-label="Close course info"
                         size="icon"
                         className={cn(
-                            'absolute right-1 top-1 z-20 flex h-fit w-fit items-center justify-between gap-2 rounded border-0 border-border bg-transparent p-1 text-zinc-800 hover:bg-zinc-800/15 hover:text-zinc-800'
+                            'absolute top-1 right-1 z-20 flex h-fit w-fit items-center justify-between gap-2 rounded border-0 border-border bg-transparent p-1 text-zinc-800 hover:bg-zinc-800/15 hover:text-zinc-800'
                         )}
                         onClick={() => selectCourse(undefined)}
                     >
-                        <X className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100" />
+                        <X className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0" />
                     </Button>
                     <div className="flex h-full flex-col gap-2 pt-2">
                         <div className="flex justify-between">
@@ -109,7 +105,7 @@ export const CourseInfo = () => {
                             </div>
                         </div>
                         <div className="h-full min-h-0 overflow-y-auto rounded bg-background p-2">
-                            <div className="flex flex-col gap-3 pb-28 pt-0.5">
+                            <div className="flex flex-col gap-3 pt-0.5 pb-28">
                                 <Row>
                                     <p className="text-muted-foreground">
                                         {t.courseInfo.credits}
@@ -203,7 +199,7 @@ export const CourseInfo = () => {
                                                                                 }
                                                                             </label>
                                                                             <h2
-                                                                                className={`w-full break-words text-sm text-foreground dark:text-foreground`}
+                                                                                className={`w-full text-sm wrap-break-word text-foreground dark:text-foreground`}
                                                                             >
                                                                                 {
                                                                                     prerequisiteData.id /* course name */
@@ -269,7 +265,7 @@ export const CourseInfo = () => {
                                                                             }
                                                                         </label>
                                                                         <h2
-                                                                            className={`w-full break-words text-sm text-foreground dark:text-foreground`}
+                                                                            className={`w-full text-sm wrap-break-word text-foreground dark:text-foreground`}
                                                                         >
                                                                             {
                                                                                 equivalent.id /* course name */
@@ -337,7 +333,7 @@ export const CourseInfo = () => {
                                         <p className="px-1 text-muted-foreground">
                                             {t.courseInfo.description}
                                         </p>
-                                        <p className="whitespace-pre-line px-1 text-xs text-muted-foreground">
+                                        <p className="px-1 text-xs whitespace-pre-line text-muted-foreground">
                                             {course.description}
                                         </p>
                                     </>
@@ -361,7 +357,7 @@ export const CourseInfo = () => {
                                     target="_blank"
                                     rel="noreferrer"
                                 >
-                                    <GraduationCap className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100" />
+                                    <GraduationCap className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0" />
                                     <p>STUDIES</p>
                                 </a>
                             </Button>
@@ -381,7 +377,7 @@ export const CourseInfo = () => {
                                     target="_blank"
                                     rel="noreferrer"
                                 >
-                                    <CalendarCheck className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100" />
+                                    <CalendarCheck className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0" />
                                     <p>SISU</p>
                                 </a>
                             </Button>

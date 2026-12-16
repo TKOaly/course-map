@@ -59,7 +59,7 @@ export function InstallButton({ includeText = false, className }: OwnProps) {
             )}
             onClick={installApp}
         >
-            <ArrowDownToLine className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100" />
+            <ArrowDownToLine className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0" />
             {includeText && !isDismissed && <p>Asenna</p>}
         </Button>
     ) : null

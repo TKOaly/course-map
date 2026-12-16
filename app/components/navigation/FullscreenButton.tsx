@@ -6,11 +6,17 @@ import { cn } from '@/lib/utils'
 import { useReactFlow } from '@xyflow/react'
 import { useAtom, useAtomValue } from 'jotai'
 import { Expand, Shrink } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 type OwnProps = {
     className?: string
 }
+
+// Fullscreen support does not change while the page is open
+const subscribeNoop = () => () => undefined
+// Not every browser implements the API (e.g. iOS Safari), hence Boolean()
+const getFullscreenEnabled = () => Boolean(document.fullscreenEnabled)
+const getServerFullscreenEnabled = () => false
 
 /**
  * Button for toggling fullscreen mode.
@@ -18,16 +24,16 @@ type OwnProps = {
  */
 export function FullscreenButton({ className }: OwnProps) {
     const fullscreenElement = useAtomValue(fullscreenElementAtom)?.current
-    const [fullscreenAllowed, setFullscreenAllowed] = useState(false)
+    /**
+     * Check if fullscreen is allowed in the browser (always false on the server).
+     */
+    const fullscreenAllowed = useSyncExternalStore(
+        subscribeNoop,
+        getFullscreenEnabled,
+        getServerFullscreenEnabled
+    )
     const [isFullscreen, setIsFullscreen] = useAtom(isFullscreenAtom)
     const { fitView } = useReactFlow()
-
-    /**
-     * Check if fullscreen is allowed in the browser on load.
-     */
-    useEffect(() => {
-        setFullscreenAllowed(document?.fullscreenEnabled)
-    }, [])
 
     /**
      * Add event listeners for fullscreen changes.
@@ -93,9 +99,9 @@ export function FullscreenButton({ className }: OwnProps) {
             onClick={toggleFullScreen}
         >
             {isFullscreen ? (
-                <Shrink className="h-[1.2rem] w-[1.2rem] rotate-180 scale-100" />
+                <Shrink className="h-[1.2rem] w-[1.2rem] scale-100 rotate-180" />
             ) : (
-                <Expand className="h-[1.2rem] w-[1.2rem] rotate-180 scale-100" />
+                <Expand className="h-[1.2rem] w-[1.2rem] scale-100 rotate-180" />
             )}
         </Button>
     ) : null

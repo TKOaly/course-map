@@ -105,6 +105,14 @@ export const CourseFlow = ({
      */
     const translateExtent: [[number, number], [number, number]] =
         useMemo(() => {
+            // Before the layout is ready there is nothing to bound; an inverted
+            // infinite extent would make the viewport NaN
+            if (nodes.length === 0)
+                return [
+                    [-Infinity, -Infinity],
+                    [Infinity, Infinity],
+                ]
+
             let [minX, maxX, minY, maxY] = [
                 Infinity,
                 -Infinity,
@@ -176,6 +184,8 @@ export const CourseFlow = ({
             zoomOnPinch
             fitView
             attributionPosition={isMobile ? 'top-right' : 'bottom-left'}
+            // Nodes and edges are themed by the app; keep the flow's own (v12 default) light styles
+            forceColorMode="light"
             translateExtent={translateExtent}
         >
             <Background color="#777" />

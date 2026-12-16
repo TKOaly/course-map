@@ -4,7 +4,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 acceptLanguage.languages(locales.map((locale) => locale))
 
-export const middleware = (req: NextRequest) => {
+export const proxy = (req: NextRequest) => {
     const cookie = req.cookies.get(localeCookie)
     const header = req.headers.get('Accept-Language')
 

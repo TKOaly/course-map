@@ -21,11 +21,11 @@ export const Fullscreen = ({ children }: { children: React.ReactNode }) => {
     return (
         <div
             ref={ref}
-            className="relative flex size-full min-h-0 flex-grow flex-col bg-background"
+            className="relative flex size-full min-h-0 grow flex-col bg-background"
         >
             {/* Fullscreen close button */}
             {isFullscreen && (
-                <FullscreenButton className="absolute z-20 border-l-0 border-t-0" />
+                <FullscreenButton className="absolute z-20 border-t-0 border-l-0" />
             )}
             {children}
         </div>

@@ -13,51 +13,55 @@ const inter = Inter({ subsets: ['latin'] })
 /**
  * Metadata for search engines and social media
  */
-export const generateMetadata = ({
-    params: { locale },
+export const generateMetadata = async ({
+    params,
 }: {
-    params: { locale: Locale }
-}): Metadata => ({
-    title: locale === Locale.FI ? 'Kurssikartta' : 'CourseMap',
-    description: 'A course map of University of Helsinki CS courses',
-    manifest: `/manifest.json`,
-    icons: {
-        icon: [
-            {
-                media: '(prefers-color-scheme: light)',
-                url: '/images/favicon.ico',
-                href: '/images/favicon.ico',
-            },
-            {
-                media: '(prefers-color-scheme: dark)',
-                url: '/images/favicon-dark.ico',
-                href: '/images/favicon-dark.ico',
-            },
-        ],
-    },
-    twitter: {
-        card: 'summary_large_image',
+    params: Promise<{ locale: Locale }>
+}): Promise<Metadata> => {
+    const { locale } = await params
+
+    return {
         title: locale === Locale.FI ? 'Kurssikartta' : 'CourseMap',
         description: 'A course map of University of Helsinki CS courses',
-        images: ['https://courses.tko-aly.fi/images/og_image.png'], // Must be an absolute URL
-    },
-    openGraph: {
-        title: locale === Locale.FI ? 'Kurssikartta' : 'CourseMap',
-        description: 'A course map of University of Helsinki CS courses',
-        type: 'website',
-        url: 'https://courses.tko-aly.fi',
-        siteName: 'courses.tko-aly.fi',
-        images: [
-            {
-                url: 'https://courses.tko-aly.fi/images/og_image.png', // Must be an absolute URL
-                width: 2160,
-                height: 1080,
-                alt: 'Photo of the Kurssikartta site',
-            },
-        ],
-        locale: 'fi',
-    },
-})
+        manifest: `/manifest.json`,
+        icons: {
+            icon: [
+                {
+                    media: '(prefers-color-scheme: light)',
+                    url: '/images/favicon.ico',
+                    href: '/images/favicon.ico',
+                },
+                {
+                    media: '(prefers-color-scheme: dark)',
+                    url: '/images/favicon-dark.ico',
+                    href: '/images/favicon-dark.ico',
+                },
+            ],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: locale === Locale.FI ? 'Kurssikartta' : 'CourseMap',
+            description: 'A course map of University of Helsinki CS courses',
+            images: ['https://courses.tko-aly.fi/images/og_image.png'], // Must be an absolute URL
+        },
+        openGraph: {
+            title: locale === Locale.FI ? 'Kurssikartta' : 'CourseMap',
+            description: 'A course map of University of Helsinki CS courses',
+            type: 'website',
+            url: 'https://courses.tko-aly.fi',
+            siteName: 'courses.tko-aly.fi',
+            images: [
+                {
+                    url: 'https://courses.tko-aly.fi/images/og_image.png', // Must be an absolute URL
+                    width: 2160,
+                    height: 1080,
+                    alt: 'Photo of the Kurssikartta site',
+                },
+            ],
+            locale: 'fi',
+        },
+    }
+}
 
 /**
  * Viewport information for PWA and mobile devices
@@ -76,21 +80,23 @@ export const viewport: Viewport = {
  * Generate static paths for the root layout for supported languages
  */
 export async function generateStaticParams() {
-    return [{ lang: 'fi' }, { lang: 'en' }]
+    return [{ locale: 'fi' }, { locale: 'en' }]
 }
 
 /**
  * Base layout for the entire app
  */
-export default function RootLayout({
+export default async function RootLayout({
     children,
     params,
 }: Readonly<{
     children: React.ReactNode
-    params: { lang: string }
+    params: Promise<{ locale: string }>
 }>) {
+    const { locale } = await params
+
     return (
-        <html lang={params.lang}>
+        <html lang={locale}>
             <body className={inter.className}>
                 <svg
                     aria-hidden="true"

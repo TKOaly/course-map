@@ -31,22 +31,22 @@ export const AppInfo = () => (
             <div className="my-2 min-h-1 min-w-full border-t-2 border-sky-500"></div>
             <Translation path="appInfo.colors.courseColors.text" /> <br />
             <span className="leading-relaxed text-foreground dark:text-background">
-                <span className="whitespace-nowrap rounded bg-course-basic p-0.5 px-1.5 text-xs">
+                <span className="rounded bg-course-basic p-0.5 px-1.5 text-xs whitespace-nowrap">
                     <Translation path="appInfo.colors.courseColors.basic" />
                 </span>{' '}
-                <span className="whitespace-nowrap rounded bg-course-intermediate p-0.5 px-1.5 text-xs">
+                <span className="rounded bg-course-intermediate p-0.5 px-1.5 text-xs whitespace-nowrap">
                     <Translation path="appInfo.colors.courseColors.intermediate" />
                 </span>{' '}
-                <span className="whitespace-nowrap rounded bg-course-alternative p-0.5 px-1.5 text-xs">
+                <span className="rounded bg-course-alternative p-0.5 px-1.5 text-xs whitespace-nowrap">
                     <Translation path="appInfo.colors.courseColors.alternative" />
                 </span>{' '}
-                <span className="whitespace-nowrap rounded bg-course-minor p-0.5 px-1.5 text-xs">
+                <span className="rounded bg-course-minor p-0.5 px-1.5 text-xs whitespace-nowrap">
                     <Translation path="appInfo.colors.courseColors.minor" />
                 </span>{' '}
-                <span className="whitespace-nowrap rounded bg-course-language p-0.5 px-1.5 text-xs">
+                <span className="rounded bg-course-language p-0.5 px-1.5 text-xs whitespace-nowrap">
                     <Translation path="appInfo.colors.courseColors.language" />
                 </span>{' '}
-                <span className="whitespace-nowrap rounded bg-course-other p-0.5 px-1.5 text-xs">
+                <span className="rounded bg-course-other p-0.5 px-1.5 text-xs whitespace-nowrap">
                     <Translation path="appInfo.colors.courseColors.other" />
                 </span>{' '}
             </span>

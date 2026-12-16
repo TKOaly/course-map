@@ -16,13 +16,13 @@ export const CourseInfoContainer = ({
 
     return (
         <ResizablePanelGroup
-            direction={isMobile ? 'vertical' : 'horizontal'}
-            className="flex-grow"
+            orientation={isMobile ? 'vertical' : 'horizontal'}
+            className="grow"
         >
             <ResizablePanel
                 id="1"
-                defaultSize={isMobile ? 50 : 70}
-                minSize={10}
+                defaultSize={isMobile ? '50%' : '70%'}
+                minSize="10%"
             >
                 {children}
             </ResizablePanel>

@@ -43,7 +43,7 @@ export const DegreeSelect = () => {
         >
             <SelectTrigger
                 aria-label="Choose degree"
-                className="w-full shrink-0 select-none border-x-0 border-b-0 border-border @container hover:bg-secondary/90 focus:z-10 md:w-1/4 md:border md:border-y-0"
+                className="@container w-full shrink-0 border-x-0 border-b-0 border-border select-none hover:bg-secondary/90 focus:z-10 md:w-1/4 md:border md:border-y-0"
             >
                 <SelectValue placeholder="Valitse Tutkinto" />
             </SelectTrigger>
@@ -52,10 +52,8 @@ export const DegreeSelect = () => {
                     {Object.entries(degrees).map(
                         ([code, { name, shortName }]) => (
                             <SelectItem key={code} value={code}>
-                                <p className="hidden @[18rem]:block">{name}</p>
-                                <p className="block @[18rem]:hidden">
-                                    {shortName}
-                                </p>
+                                <p className="hidden @2xs:block">{name}</p>
+                                <p className="block @2xs:hidden">{shortName}</p>
                             </SelectItem>
                         )
                     )}
